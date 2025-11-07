@@ -1,0 +1,151 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-white">
+          <div class="d-flex justify-content-between align-items-center">
+            <h2 class="mb-0">Ajouter un objet</h2>
+            <button class="btn btn-outline-secondary" (click)="cancel()">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="objetForm" (ngSubmit)="onSubmit()">
+            <!-- Progress Indicator -->
+            <div class="progress mb-4" style="height: 8px;">
+              <div class="progress-bar bg-primary" 
+                   role="progressbar" 
+                   [style.width.%]="getFormProgress()" 
+                   [attr.aria-valuenow]="getFormProgress()" 
+                   aria-valuemin="0" 
+                   aria-valuemax="100">
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6">
+                <!-- Name -->
+                <div class="mb-3">
+                  <label for="name" class="form-label">Nom de l'objet <span class="text-danger">*</span></label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="name" 
+                    formControlName="name"
+                    [class.is-invalid]="objetForm.get('name')?.invalid && objetForm.get('name')?.touched"
+                    placeholder="Ex: Perceuse électrique">
+                  <div class="invalid-feedback" *ngIf="objetForm.get('name')?.hasError('required') && objetForm.get('name')?.touched">
+                    Le nom de l'objet est requis
+                  </div>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-3">
+                  <label for="price" class="form-label">Prix de location (FCFA) <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text">FCFA</span>
+                    <input 
+                      type="number" 
+                      class="form-control" 
+                      id="price" 
+                      formControlName="price"
+                      [class.is-invalid]="objetForm.get('price')?.invalid && objetForm.get('price')?.touched"
+                      placeholder="Ex: 500">
+                  </div>
+                  <div class="invalid-feedback" *ngIf="objetForm.get('price')?.hasError('required') && objetForm.get('price')?.touched">
+                    Le prix de location est requis
+                  </div>
+                  <div class="invalid-feedback" *ngIf="objetForm.get('price')?.hasError('min') && objetForm.get('price')?.touched">
+                    Le prix doit être supérieur ou égal à 0
+                  </div>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                  <label for="category" class="form-label">Catégorie <span class="text-danger">*</span></label>
+                  <select class="form-select" id="category" formControlName="category">
+                    <option value="">Sélectionnez une catégorie</option>
+                    <option value="outils">Outils</option>
+                    <option value="electromenager">Électroménager</option>
+                    <option value="jardin">Jardin</option>
+                    <option value="bricolage">Bricolage</option>
+                    <option value="sport">Sport & Loisirs</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <!-- Image Upload -->
+                <div class="mb-3">
+                  <label class="form-label">Photo de l'objet <span class="text-danger">*</span></label>
+                  <div class="upload-area border rounded-3 p-4 text-center" 
+                       (dragover)="onDragOver($event)"
+                       (drop)="onDrop($event)"
+                       (click)="triggerFileInput()">
+                    <i class="fas fa-cloud-upload-alt fa-2x text-primary mb-2"></i>
+                    <p class="mb-1">Glissez-déposez une image ici</p>
+                    <p class="text-muted small mb-2">ou</p>
+                    <button type="button" class="btn btn-outline-primary btn-sm">Parcourir</button>
+                    <input 
+                      type="file" 
+                      #fileInput
+                      class="d-none" 
+                      (change)="onFileSelected($event)"
+                      accept="image/*">
+                  </div>
+                  <div class="mt-2" *ngIf="selectedImage">
+                    <img [src]="selectedImage" alt="Aperçu" class="img-thumbnail" style="max-height: 150px;">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+              <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+              <textarea 
+                class="form-control" 
+                id="description" 
+                rows="4"
+                formControlName="description"
+                [class.is-invalid]="objetForm.get('description')?.invalid && objetForm.get('description')?.touched"
+                placeholder="Décrivez l'objet en détail..."></textarea>
+              <div class="invalid-feedback" *ngIf="objetForm.get('description')?.hasError('required') && objetForm.get('description')?.touched">
+                La description est requise
+              </div>
+            </div>
+
+            <!-- Availability -->
+            <div class="mb-4">
+              <label for="availability" class="form-label">Disponibilité <span class="text-danger">*</span></label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="availability" 
+                formControlName="availability"
+                placeholder="Ex: Du lundi au vendredi de 18h à 20h"
+                [class.is-invalid]="objetForm.get('availability')?.invalid && objetForm.get('availability')?.touched">
+              <div class="invalid-feedback" *ngIf="objetForm.get('availability')?.hasError('required') && objetForm.get('availability')?.touched">
+                Les disponibilités sont requises
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-outline-secondary" (click)="cancel()">
+                <i class="fas fa-arrow-left me-2"></i>Annuler
+              </button>
+              <button type="submit" class="btn btn-primary" [disabled]="objetForm.invalid || submitting">
+                <span *ngIf="submitting" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                <i class="fas fa-paper-plane me-2" *ngIf="!submitting"></i>
+                {{ submitting ? 'Publication en cours...' : 'Publier l\'objet' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

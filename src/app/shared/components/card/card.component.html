@@ -1,0 +1,11 @@
+<div class="card" [class.shadow-sm]="shadow">
+  <div class="card-header" *ngIf="header">
+    <ng-content select="[card-header]"></ng-content>
+  </div>
+  <div class="card-body">
+    <ng-content></ng-content>
+  </div>
+  <div class="card-footer" *ngIf="footer">
+    <ng-content select="[card-footer]"></ng-content>
+  </div>
+</div>

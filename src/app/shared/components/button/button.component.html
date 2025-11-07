@@ -1,0 +1,10 @@
+<button 
+  [type]="type" 
+  class="btn" 
+  [class]="'btn-' + variant" 
+  [class.btn-lg]="size === 'large'"
+  [class.btn-sm]="size === 'small'"
+  [disabled]="disabled"
+  (click)="onClick()">
+  <ng-content></ng-content>
+</button>

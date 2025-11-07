@@ -1,0 +1,191 @@
+.profile-container {
+  padding: 20px;
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.profile-picture {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #FF6B00;
+}
+
+.edit-photo-button {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  background-color: #FF6B00;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.profile-info h1 {
+  margin: 10px 0 5px 0;
+  color: #333;
+}
+
+.profile-info .rating {
+  color: #FFC107;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.profile-info .location {
+  color: #666;
+}
+
+.profile-section {
+  margin-bottom: 30px;
+}
+
+.profile-section h2 {
+  color: #333;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.objets-list,
+.reservations-list,
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.objet-item,
+.reservation-item,
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.objet-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-right: 15px;
+}
+
+.objet-details h3,
+.reservation-details h3,
+.history-details h3 {
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.objet-details p,
+.reservation-details p,
+.history-details p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.profile-actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.logout-button {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.logout-button:hover {
+  background-color: #d32f2f;
+}
+
+.card {
+  border-radius: 1rem;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  background-color: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-weight: 600;
+  padding: 1.25rem 1.5rem;
+}
+
+.stat-icon, .activity-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activity-item {
+  position: relative;
+  padding-left: 20px;
+}
+
+.activity-item:not(:last-child) {
+  border-left: 2px solid #e9ecef;
+  margin-left: 25px;
+}
+
+.activity-icon {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-outline-danger {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .stat-icon, .activity-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .card {
+    margin-bottom: 1.5rem;
+  }
+}

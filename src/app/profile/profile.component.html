@@ -1,0 +1,191 @@
+<div class="container py-4" *ngIf="userProfile; else loading">
+  <!-- Profile Header -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-lg-3 text-center mb-4 mb-lg-0">
+              <div class="position-relative d-inline-block">
+                <img src="assets/images/profile-default.jpg" alt="Photo de profil" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover; border: 5px solid #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <button class="btn btn-primary rounded-circle position-absolute bottom-0 end-0 shadow">
+                  <i class="fas fa-camera"></i>
+                </button>
+              </div>
+            </div>
+            <div class="col-lg-9 text-center text-lg-start">
+              <h1 class="mb-2">{{ userProfile.user.name }}</h1>
+              <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mb-3">
+                <div class="d-flex align-items-center">
+                  <div class="icon-circle bg-warning bg-opacity-10 me-2">
+                    <i class="fas fa-star text-warning"></i>
+                  </div>
+                  <span class="fw-bold">{{ userProfile.user.rating }} ★</span>
+                  <span class="text-muted ms-1">Note</span>
+                </div>
+                <div class="d-flex align-items-center">
+                  <div class="icon-circle bg-success bg-opacity-10 me-2">
+                    <i class="fas fa-map-marker-alt text-success"></i>
+                  </div>
+                  <span>{{ userProfile.user.location }}</span>
+                </div>
+                <div class="d-flex align-items-center">
+                  <div class="icon-circle bg-primary bg-opacity-10 me-2">
+                    <i class="fas fa-envelope text-primary"></i>
+                  </div>
+                  <span>{{ userProfile.user.email }}</span>
+                </div>
+              </div>
+              <p class="text-muted">Membre depuis janvier 2023 • 42 objets partagés</p>
+              <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+                <button class="btn btn-outline-primary">
+                  <i class="fas fa-edit me-2"></i>Modifier le profil
+                </button>
+                <button class="btn btn-outline-info" routerLink="/messages">
+                  <i class="fas fa-envelope me-2"></i>Messages
+                </button>
+                <button class="btn btn-outline-danger" (click)="logout()">
+                  <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row mt-4">
+    <div class="col-md-3 col-6 mb-4">
+      <div class="card h-100 border-primary border-2 shadow-sm">
+        <div class="card-body text-center">
+          <div class="stat-icon bg-primary bg-opacity-10 rounded-circle p-3 d-inline-flex mb-3">
+            <i class="fas fa-box-open text-primary fs-2"></i>
+          </div>
+          <h3 class="mb-1">12</h3>
+          <p class="text-muted mb-0">Objets partagés</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-6 mb-4">
+      <div class="card h-100 border-success border-2 shadow-sm">
+        <div class="card-body text-center">
+          <div class="stat-icon bg-success bg-opacity-10 rounded-circle p-3 d-inline-flex mb-3">
+            <i class="fas fa-handshake text-success fs-2"></i>
+          </div>
+          <h3 class="mb-1">24</h3>
+          <p class="text-muted mb-0">Prêts effectués</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-6 mb-4">
+      <div class="card h-100 border-info border-2 shadow-sm">
+        <div class="card-body text-center">
+          <div class="stat-icon bg-info bg-opacity-10 rounded-circle p-3 d-inline-flex mb-3">
+            <i class="fas fa-calendar-check text-info fs-2"></i>
+          </div>
+          <h3 class="mb-1">8</h3>
+          <p class="text-muted mb-0">Réservations</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-6 mb-4">
+      <div class="card h-100 border-warning border-2 shadow-sm">
+        <div class="card-body text-center">
+          <div class="stat-icon bg-warning bg-opacity-10 rounded-circle p-3 d-inline-flex mb-3">
+            <i class="fas fa-coins text-warning fs-2"></i>
+          </div>
+          <h3 class="mb-1">12,500</h3>
+          <p class="text-muted mb-0">FCFA économisés</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Sections -->
+  <div class="row mt-4">
+    <!-- Objects for rent -->
+    <div class="col-lg-6 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+          <h3 class="mb-0">Objets mis en location</h3>
+          <button class="btn btn-sm btn-primary" routerLink="/objets/add">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-6" *ngFor="let objet of userProfile.objectsLent">
+              <div class="card h-100 shadow-sm">
+                <img [src]="objet.image" [alt]="objet.name" class="card-img-top" style="height: 120px; object-fit: cover;">
+                <div class="card-body">
+                  <h5 class="card-title fs-6">{{ objet.name }}</h5>
+                  <p class="card-text fw-bold text-primary mb-2">{{ objet.price }} FCFA</p>
+                  <div class="d-flex justify-content-between">
+                    <small class="text-muted">3 réservations</small>
+                    <span class="badge bg-success">Disponible</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center py-4" *ngIf="userProfile.objectsLent.length === 0">
+            <i class="fas fa-box-open fa-2x text-muted mb-3"></i>
+            <p class="mb-3">Vous n'avez pas encore mis d'objets en location</p>
+            <button class="btn btn-primary" routerLink="/objets/add">
+              <i class="fas fa-plus me-2"></i>Ajouter un objet
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity -->
+    <div class="col-lg-6 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white">
+          <h3 class="mb-0">Activité récente</h3>
+        </div>
+        <div class="card-body">
+          <div class="activity-timeline">
+            <div class="activity-item mb-4" *ngFor="let activity of getRecentActivities()">
+              <div class="d-flex">
+                <div class="activity-icon bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                  <i class="fas" [ngClass]="getActivityIcon(activity.type)"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <h5 class="mb-1">{{ activity.title }}</h5>
+                  <p class="text-muted mb-1">{{ activity.description }}</p>
+                  <small class="text-muted">{{ activity.date }}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center py-4" *ngIf="getRecentActivities().length === 0">
+            <i class="fas fa-bell fa-2x text-muted mb-3"></i>
+            <p class="mb-0">Aucune activité récente</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="container py-4">
+    <div class="row">
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-body text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Chargement...</span>
+            </div>
+            <p class="mt-3 mb-0">Chargement du profil...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
